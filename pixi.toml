@@ -1,0 +1,46 @@
+[workspace]
+authors = ["Xingxin HE <xingxin.he@connect.ust.hk>"]
+channels = ["robostack-humble", "conda-forge"]
+name = "pixi_moveit2_tutorials"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[activation]
+scripts = ["install/setup.sh"]
+
+[activation.env]
+RMW_IMPLEMENTATION="rmw_cyclonedds_cpp"
+
+CXXFLAGS="-DBOOST_TIMER_ENABLE_DEPRECATED"
+CFLAGS="-DBOOST_TIMER_ENABLE_DEPRECATED"
+[tasks]
+clone = {cmd = "git clone https://github.com/moveit/moveit2_tutorials src/moveit2_tutorials -b humble"}
+import = {cmd = "vcs import src < src/moveit2_tutorials/moveit2_tutorials.repos"}
+patch = {cmd = "./patch_mtc.sh"}
+build = {cmd = "colcon build --symlink-install --cmake-args -DCMAKE_CXX_FLAGS=-DBOOST_TIMER_ENABLE_DEPRECATED", inputs = ["src"], depends-on = ["patch"]}
+
+[dependencies]
+ros-humble-desktop = ">=0.10.0,<0.11"
+colcon-common-extensions = ">=0.3.0,<0.4"
+setuptools = "<=58.2.0"
+ros-humble-ament-cmake-auto = ">=1.3.12,<2"
+compilers = ">=1.11.0,<2"
+pkg-config = ">=0.29.2,<0.30"
+cmake = "<4"
+ninja = ">=1.13.2,<2"
+ros-humble-rmw-cyclonedds-cpp = ">=1.3.4,<2"
+ros-humble-py-binding-tools = ">=2.0.1,<3"
+ros-humble-rviz-visual-tools = ">=4.1.4,<5"
+ros-humble-graph-msgs = ">=0.2.0,<0.3"
+ros-humble-moveit-msgs = ">=2.2.1,<3"
+ros-humble-ros-testing = ">=0.4.0,<0.5"
+ros-humble-hpp-fcl = ">=3.0.1,<4"
+ros-humble-controller-manager-msgs = ">=2.51.0,<3"
+ros-humble-moveit-ros-perception = ">=2.5.9,<3"
+ros-humble-moveit-servo = ">=2.5.9,<3"
+ros-humble-ompl = ">=1.7.0,<2"
+ros-humble-controller-manager = ">=2.51.0,<3"
+ros-humble-moveit-ros-control-interface = ">=2.5.9,<3"
+
+[pypi-dependencies]
+vcstool = ">=0.3.0, <0.4"
